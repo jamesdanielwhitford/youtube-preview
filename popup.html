@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Thumbnail Previewer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Thumbnail Previewer</h1>
+    <p class="subtitle">Preview how your video looks in the YouTube feed</p>
+
+    <div class="field-group">
+      <label for="thumbnail-url">Thumbnail URL or paste image</label>
+      <input type="text" id="thumbnail-url" placeholder="https://... or use Upload below">
+      <input type="file" id="thumbnail-file" accept="image/*">
+      <label for="thumbnail-file" class="file-label">Upload image file</label>
+    </div>
+
+    <div class="field-group">
+      <label for="video-title">Video title</label>
+      <input type="text" id="video-title" placeholder="My awesome video title" maxlength="100">
+      <span class="char-count" id="title-char-count">0 / 100</span>
+    </div>
+
+    <div class="field-group">
+      <label for="channel-name">Channel name</label>
+      <input type="text" id="channel-name" placeholder="Your Channel">
+    </div>
+
+    <div class="field-group">
+      <label for="view-count">View count (optional)</label>
+      <input type="text" id="view-count" placeholder="e.g. 12K views">
+    </div>
+
+    <div class="field-group">
+      <label for="duration">Duration (optional)</label>
+      <input type="text" id="duration" placeholder="e.g. 10:32">
+    </div>
+
+    <div class="field-group">
+      <label>Video type</label>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" name="video-type" value="video" checked> Regular video
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="video-type" value="short"> Short
+        </label>
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button id="inject-btn" class="btn-primary">Pick a card to replace</button>
+      <button id="clear-btn" class="btn-secondary">Clear previews</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="preview-section">
+      <p class="preview-label">Thumbnail preview</p>
+      <div id="mini-preview">
+        <div id="mini-thumbnail-wrap">
+          <img id="mini-thumbnail" src="" alt="">
+          <span id="mini-duration"></span>
+        </div>
+        <div id="mini-meta">
+          <div id="mini-title"></div>
+          <div id="mini-channel"></div>
+          <div id="mini-views"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
