@@ -9,69 +9,143 @@
 <body>
   <div class="container">
     <h1>Thumbnail Previewer</h1>
-    <p class="subtitle">Preview how your video looks in the YouTube feed</p>
+    <p class="subtitle">A/B test your thumbnails side by side in the feed</p>
 
-    <div class="field-group">
-      <label for="thumbnail-url">Thumbnail URL or paste image</label>
-      <input type="text" id="thumbnail-url" placeholder="https://... or use Upload below">
-      <input type="file" id="thumbnail-file" accept="image/*">
-      <label for="thumbnail-file" class="file-label">Upload image file</label>
+    <div class="ab-tabs">
+      <button class="ab-tab active" data-variant="A">A</button>
+      <button class="ab-tab" data-variant="B">B</button>
     </div>
 
-    <div class="field-group">
-      <label for="video-title">Video title</label>
-      <input type="text" id="video-title" placeholder="My awesome video title" maxlength="100">
-      <span class="char-count" id="title-char-count">0 / 100</span>
+    <!-- Variant A -->
+    <div class="variant-panel" id="panel-A">
+      <div class="field-group">
+        <label>Thumbnail</label>
+        <input type="text" id="thumbnail-url-A" placeholder="https://... or upload below">
+        <input type="file" id="thumbnail-file-A" accept="image/*">
+        <label for="thumbnail-file-A" class="file-label">Upload image file</label>
+      </div>
+      <div class="field-group">
+        <label>Video title</label>
+        <input type="text" id="video-title-A" placeholder="My awesome video title" maxlength="100">
+        <span class="char-count" id="title-char-count-A">0 / 100</span>
+      </div>
+      <div class="field-group">
+        <label>Channel name</label>
+        <input type="text" id="channel-name-A" placeholder="Your Channel">
+      </div>
+      <div class="field-group">
+        <label>Channel avatar (optional)</label>
+        <input type="text" id="avatar-url-A" placeholder="https://... or upload below">
+        <input type="file" id="avatar-file-A" accept="image/*">
+        <label for="avatar-file-A" class="file-label">Upload avatar image</label>
+      </div>
+      <div class="field-group">
+        <label>View count (optional)</label>
+        <input type="text" id="view-count-A" placeholder="e.g. 12K views">
+      </div>
+      <div class="field-group">
+        <label>Upload date (optional)</label>
+        <input type="text" id="upload-date-A" placeholder="e.g. 3 days ago">
+      </div>
+      <div class="field-group">
+        <label>Duration (optional)</label>
+        <input type="text" id="duration-A" placeholder="e.g. 10:32">
+      </div>
+      <div class="field-group" id="description-group-A">
+        <label>Description snippet (optional, search only)</label>
+        <input type="text" id="description-A" placeholder="Short description text...">
+      </div>
+      <div class="field-group">
+        <label>Video type</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="video-type-A" value="video" checked> Regular video</label>
+          <label class="radio-label"><input type="radio" name="video-type-A" value="short"> Short</label>
+        </div>
+      </div>
+      <div class="preview-section">
+        <p class="preview-label">Preview</p>
+        <div class="mini-preview" id="mini-preview-A">
+          <div class="mini-thumbnail-wrap">
+            <img class="mini-thumbnail" id="mini-thumbnail-A" src="" alt="">
+            <span class="mini-duration" id="mini-duration-A"></span>
+          </div>
+          <div class="mini-meta">
+            <div class="mini-title" id="mini-title-A"></div>
+            <div class="mini-channel" id="mini-channel-A"></div>
+            <div class="mini-views" id="mini-views-A"></div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="field-group">
-      <label for="channel-name">Channel name</label>
-      <input type="text" id="channel-name" placeholder="Your Channel">
-    </div>
-
-    <div class="field-group">
-      <label for="view-count">View count (optional)</label>
-      <input type="text" id="view-count" placeholder="e.g. 12K views">
-    </div>
-
-    <div class="field-group">
-      <label for="duration">Duration (optional)</label>
-      <input type="text" id="duration" placeholder="e.g. 10:32">
-    </div>
-
-    <div class="field-group">
-      <label>Video type</label>
-      <div class="radio-group">
-        <label class="radio-label">
-          <input type="radio" name="video-type" value="video" checked> Regular video
-        </label>
-        <label class="radio-label">
-          <input type="radio" name="video-type" value="short"> Short
-        </label>
+    <!-- Variant B -->
+    <div class="variant-panel hidden" id="panel-B">
+      <div class="field-group">
+        <label>Thumbnail</label>
+        <input type="text" id="thumbnail-url-B" placeholder="https://... or upload below">
+        <input type="file" id="thumbnail-file-B" accept="image/*">
+        <label for="thumbnail-file-B" class="file-label">Upload image file</label>
+      </div>
+      <div class="field-group">
+        <label>Video title</label>
+        <input type="text" id="video-title-B" placeholder="My awesome video title" maxlength="100">
+        <span class="char-count" id="title-char-count-B">0 / 100</span>
+      </div>
+      <div class="field-group">
+        <label>Channel name</label>
+        <input type="text" id="channel-name-B" placeholder="Your Channel">
+      </div>
+      <div class="field-group">
+        <label>Channel avatar (optional)</label>
+        <input type="text" id="avatar-url-B" placeholder="https://... or upload below">
+        <input type="file" id="avatar-file-B" accept="image/*">
+        <label for="avatar-file-B" class="file-label">Upload avatar image</label>
+      </div>
+      <div class="field-group">
+        <label>View count (optional)</label>
+        <input type="text" id="view-count-B" placeholder="e.g. 12K views">
+      </div>
+      <div class="field-group">
+        <label>Upload date (optional)</label>
+        <input type="text" id="upload-date-B" placeholder="e.g. 3 days ago">
+      </div>
+      <div class="field-group">
+        <label>Duration (optional)</label>
+        <input type="text" id="duration-B" placeholder="e.g. 10:32">
+      </div>
+      <div class="field-group" id="description-group-B">
+        <label>Description snippet (optional, search only)</label>
+        <input type="text" id="description-B" placeholder="Short description text...">
+      </div>
+      <div class="field-group">
+        <label>Video type</label>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="video-type-B" value="video" checked> Regular video</label>
+          <label class="radio-label"><input type="radio" name="video-type-B" value="short"> Short</label>
+        </div>
+      </div>
+      <div class="preview-section">
+        <p class="preview-label">Preview</p>
+        <div class="mini-preview" id="mini-preview-B">
+          <div class="mini-thumbnail-wrap">
+            <img class="mini-thumbnail" id="mini-thumbnail-B" src="" alt="">
+            <span class="mini-duration" id="mini-duration-B"></span>
+          </div>
+          <div class="mini-meta">
+            <div class="mini-title" id="mini-title-B"></div>
+            <div class="mini-channel" id="mini-channel-B"></div>
+            <div class="mini-views" id="mini-views-B"></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="button-row">
       <button id="inject-btn" class="btn-primary">Pick a card to replace</button>
-      <button id="clear-btn" class="btn-secondary">Clear previews</button>
+      <button id="clear-btn" class="btn-secondary">Clear all</button>
     </div>
 
     <div id="status" class="status"></div>
-
-    <div class="preview-section">
-      <p class="preview-label">Thumbnail preview</p>
-      <div id="mini-preview">
-        <div id="mini-thumbnail-wrap">
-          <img id="mini-thumbnail" src="" alt="">
-          <span id="mini-duration"></span>
-        </div>
-        <div id="mini-meta">
-          <div id="mini-title"></div>
-          <div id="mini-channel"></div>
-          <div id="mini-views"></div>
-        </div>
-      </div>
-    </div>
   </div>
   <script src="popup.js"></script>
 </body>

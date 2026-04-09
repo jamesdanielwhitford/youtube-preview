@@ -61,10 +61,15 @@ function injectLockupCard(card, data) {
 
   const metaSpans = card.querySelectorAll('span.ytContentMetadataViewModelMetadataText');
   if (metaSpans[1] && data.views) metaSpans[1].textContent = data.views;
-  if (metaSpans[2]) metaSpans[2].textContent = '';
+  if (metaSpans[2] && data.uploadDate) metaSpans[2].textContent = data.uploadDate;
 
   const badge = card.querySelector('.yt-badge-shape__text');
   if (badge && data.duration) badge.textContent = data.duration;
+
+  if (data.avatarUrl) {
+    const avatar = card.querySelector('img.yt-spec-avatar-shape__image');
+    if (avatar) avatar.src = data.avatarUrl;
+  }
 }
 
 function injectShortsCard(card, data) {
@@ -96,12 +101,26 @@ function injectSearchCard(card, data) {
   const channelEl = card.querySelector('ytd-channel-name#channel-name a.yt-simple-endpoint');
   if (channelEl && data.channel) channelEl.textContent = data.channel;
 
-  const metaItems = card.querySelectorAll('span.inline-metadata-item');
+  const metaItems = card.querySelectorAll('#metadata-line span.inline-metadata-item');
   if (metaItems[0] && data.views) metaItems[0].textContent = data.views;
-  if (metaItems[1]) metaItems[1].textContent = '';
+  if (metaItems[1] && data.uploadDate) metaItems[1].textContent = data.uploadDate;
 
   const badge = card.querySelector('.yt-badge-shape__text');
   if (badge && data.duration) badge.textContent = data.duration;
+
+  if (data.avatarUrl) {
+    const avatar = card.querySelector('#channel-thumbnail yt-img-shadow img#img');
+    if (avatar) avatar.src = data.avatarUrl;
+  }
+
+  if (data.description) {
+    const snippetEl = card.querySelector('yt-formatted-string.metadata-snippet-text');
+    if (snippetEl) {
+      const span = snippetEl.querySelector('span.yt-formatted-string');
+      if (span) span.textContent = data.description;
+      else snippetEl.textContent = data.description;
+    }
+  }
 }
 
 function applyInjection(card, context, data) {
@@ -142,7 +161,7 @@ selectionBanner.style.cssText = `
   border-radius: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.5);
   pointer-events: none; display: none;
 `;
-selectionBanner.textContent = 'Click a video card to preview your thumbnail — Esc to cancel';
+// Banner text set dynamically in enterSelectionMode
 
 document.addEventListener('DOMContentLoaded', () => {
   document.body.appendChild(overlay);
@@ -157,9 +176,15 @@ if (document.body) {
 
 let hoveredCard = null;
 
+const VARIANT_COLORS = { A: '#2e7d32', B: '#1565c0' };
+
 function enterSelectionMode(data, videoType) {
   selectionData = data;
   selectionVideoType = videoType;
+
+  const color = VARIANT_COLORS[data.variant] || '#ff0000';
+  selectionBanner.style.background = color;
+  selectionBanner.textContent = `Variant ${data.variant}: click a card to place your thumbnail — Esc to cancel`;
 
   overlay.style.display = 'block';
   overlay.style.pointerEvents = 'all';

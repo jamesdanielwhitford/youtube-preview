@@ -9,7 +9,6 @@ body {
   background: #0f0f0f;
   color: #f1f1f1;
   width: 340px;
-  min-height: 400px;
   padding: 16px;
 }
 
@@ -31,6 +30,54 @@ h1 {
   margin-top: -8px;
 }
 
+/* A/B tabs */
+.ab-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.ab-tab {
+  flex: 1;
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid #3d3d3d;
+  background: #1a1a1a;
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.ab-tab[data-variant="A"].active {
+  background: #1a3a1a;
+  border-color: #4caf50;
+  color: #4caf50;
+}
+
+.ab-tab[data-variant="B"].active {
+  background: #1a1a3a;
+  border-color: #2196f3;
+  color: #2196f3;
+}
+
+.ab-tab:not(.active):hover {
+  background: #272727;
+  color: #f1f1f1;
+}
+
+/* Panels */
+.variant-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.variant-panel.hidden {
+  display: none;
+}
+
+/* Fields */
 .field-group {
   display: flex;
   flex-direction: column;
@@ -54,9 +101,8 @@ input[type="text"] {
   transition: border-color 0.15s;
 }
 
-input[type="text"]:focus {
-  border-color: #ff0000;
-}
+#panel-A input[type="text"]:focus { border-color: #4caf50; }
+#panel-B input[type="text"]:focus { border-color: #2196f3; }
 
 input[type="file"] {
   display: none;
@@ -75,10 +121,8 @@ input[type="file"] {
   transition: border-color 0.15s, color 0.15s;
 }
 
-.file-label:hover {
-  border-color: #ff0000;
-  color: #f1f1f1;
-}
+#panel-A .file-label:hover { border-color: #4caf50; color: #f1f1f1; }
+#panel-B .file-label:hover { border-color: #2196f3; color: #f1f1f1; }
 
 .char-count {
   font-size: 10px;
@@ -101,10 +145,10 @@ input[type="file"] {
   cursor: pointer;
 }
 
-.radio-label input {
-  accent-color: #ff0000;
-}
+#panel-A .radio-label input { accent-color: #4caf50; }
+#panel-B .radio-label input { accent-color: #2196f3; }
 
+/* Buttons */
 .button-row {
   display: flex;
   gap: 8px;
@@ -124,9 +168,13 @@ input[type="file"] {
   transition: background 0.15s;
 }
 
-.btn-primary:hover {
-  background: #cc0000;
-}
+.btn-primary:hover { background: #cc0000; }
+
+/* Active variant tints the inject button */
+body[data-active="A"] .btn-primary { background: #2e7d32; }
+body[data-active="A"] .btn-primary:hover { background: #1b5e20; }
+body[data-active="B"] .btn-primary { background: #1565c0; }
+body[data-active="B"] .btn-primary:hover { background: #0d47a1; }
 
 .btn-secondary {
   background: #272727;
@@ -139,10 +187,7 @@ input[type="file"] {
   transition: background 0.15s, color 0.15s;
 }
 
-.btn-secondary:hover {
-  background: #333;
-  color: #f1f1f1;
-}
+.btn-secondary:hover { background: #333; color: #f1f1f1; }
 
 .status {
   font-size: 11px;
@@ -166,7 +211,7 @@ input[type="file"] {
   margin-bottom: 8px;
 }
 
-#mini-preview {
+.mini-preview {
   display: flex;
   gap: 8px;
   align-items: flex-start;
@@ -176,17 +221,17 @@ input[type="file"] {
   min-height: 50px;
 }
 
-#mini-preview.short-mode {
+.mini-preview.short-mode {
   flex-direction: column;
   align-items: center;
 }
 
-#mini-thumbnail-wrap {
+.mini-thumbnail-wrap {
   position: relative;
   flex-shrink: 0;
 }
 
-#mini-thumbnail {
+.mini-thumbnail {
   width: 120px;
   height: 68px;
   object-fit: cover;
@@ -195,13 +240,13 @@ input[type="file"] {
   display: block;
 }
 
-#mini-preview.short-mode #mini-thumbnail {
+.mini-preview.short-mode .mini-thumbnail {
   width: 80px;
   height: 142px;
   border-radius: 8px;
 }
 
-#mini-duration {
+.mini-duration {
   position: absolute;
   bottom: 3px;
   right: 3px;
@@ -213,7 +258,7 @@ input[type="file"] {
   border-radius: 2px;
 }
 
-#mini-meta {
+.mini-meta {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -221,12 +266,12 @@ input[type="file"] {
   gap: 3px;
 }
 
-#mini-preview.short-mode #mini-meta {
+.mini-preview.short-mode .mini-meta {
   align-items: center;
   text-align: center;
 }
 
-#mini-title {
+.mini-title {
   font-size: 12px;
   font-weight: 500;
   color: #f1f1f1;
@@ -237,12 +282,7 @@ input[type="file"] {
   overflow: hidden;
 }
 
-#mini-channel {
-  font-size: 11px;
-  color: #aaa;
-}
-
-#mini-views {
+.mini-channel, .mini-views {
   font-size: 11px;
   color: #aaa;
 }
